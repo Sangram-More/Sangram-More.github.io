@@ -5,7 +5,6 @@ import Icon from '../components/Icon.astro';
 import {
   profile,
   now,
-  stats,
   categories,
   projects,
   experience,
@@ -47,7 +46,7 @@ const catStyle = {
       <div aria-hidden="true" class="pointer-events-none absolute -top-40 -right-32 h-[28rem] w-[28rem] rounded-full bg-accent-soft blur-3xl opacity-70"></div>
       <div aria-hidden="true" class="pointer-events-none absolute top-40 -left-40 h-80 w-80 rounded-full bg-ai-soft blur-3xl opacity-60"></div>
 
-      <div class="section relative grid items-center gap-12 pt-16 pb-10 sm:pt-20 lg:grid-cols-[1.4fr_1fr]">
+      <div class="section relative grid items-center gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <p class="text-muted mb-5 flex items-center gap-2 text-sm">
             <Icon name="pin" /> {profile.location}
@@ -69,7 +68,14 @@ const catStyle = {
           </div>
         </div>
 
-        <aside class="card p-6 shadow-[0_20px_60px_-30px_rgba(15,122,108,0.35)]">
+        <aside class="card relative mt-14 p-6 pt-0 shadow-[0_20px_60px_-30px_rgba(15,122,108,0.35)] lg:mt-16">
+          <div class="-mt-14 mb-5 flex items-end gap-4">
+            <img src={profile.photo} alt={`Photo of ${profile.name}`} width="128" height="128" class="border-card ring-accent/30 h-28 w-28 rounded-full border-4 object-cover shadow-lg ring-2 sm:h-32 sm:w-32" />
+            <div class="pb-2">
+              <p class="font-display text-lg font-semibold">{profile.name}</p>
+              <p class="text-muted text-sm">{profile.role}</p>
+            </div>
+          </div>
           <p class="eyebrow mb-4">At a glance</p>
           <ul class="space-y-4">
             {now.map((n) => (
@@ -88,25 +94,13 @@ const catStyle = {
         </aside>
       </div>
 
-      <!-- STATS -->
-      <div class="section relative pt-0 pb-8">
-        <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div class="card p-5">
-              <dt class="sr-only">{s.label}</dt>
-              <dd class="font-display text-accent text-3xl font-semibold">{s.value}</dd>
-              <dd class="text-muted mt-1 text-sm leading-snug">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
 
     <!-- FEATURED PROJECTS -->
-    <section id="projects" class="section">
+    <section id="projects" class="section pt-6">
       <p class="eyebrow">Featured work</p>
       <h2 class="heading mt-2">Projects in depth</h2>
-      <p class="text-muted mt-3 max-w-2xl">The problem, what I built and what happened. Press play for a short demo.</p>
+      <p class="text-muted mt-3 max-w-2xl">Models I built end to end: the problem, how I modeled it and what the results showed. Press play for a short demo.</p>
 
       <div class="mt-12 space-y-10">
         {featured.map((p, i) => (
@@ -123,7 +117,7 @@ const catStyle = {
                     <p class="eyebrow">Results</p>
                     {p.metrics.map((m) => (
                       <div class="card flex items-baseline gap-4 p-4">
-                        <span class="font-display text-ai text-3xl font-semibold">{m.value}</span>
+                        <span class={`font-display text-3xl font-semibold ${p.category === "ai" ? "text-ai" : "text-accent"}`}>{m.value}</span>
                         <span class="text-muted text-sm">{m.label}</span>
                       </div>
                     ))}
@@ -137,7 +131,7 @@ const catStyle = {
                 {p.caseStudy && (
                   <dl class="mt-5 space-y-3 text-sm leading-relaxed">
                     <div><dt class="font-semibold">The problem</dt><dd class="text-muted">{p.caseStudy.problem}</dd></div>
-                    <div><dt class="font-semibold">What I built</dt><dd class="text-muted">{p.caseStudy.built}</dd></div>
+                    <div><dt class="font-semibold">Approach</dt><dd class="text-muted">{p.caseStudy.built}</dd></div>
                     <div><dt class="font-semibold">Result</dt><dd class="text-muted">{p.caseStudy.result}</dd></div>
                   </dl>
                 )}

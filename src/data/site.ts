@@ -8,8 +8,9 @@ export const profile = {
   role: 'Data Scientist & ML Engineer',
   location: 'Orlando, FL',
   tagline:
-    'I turn messy, real-world data into models and tools that people can trust and act on: from predictive maintenance on a car assembly line to RAG systems and self-monitoring MLOps pipelines.',
-  focus: ['Machine learning', 'MLOps', 'LLM & RAG systems'],
+    'I build machine learning and AI solutions that turn messy, real-world data into insights and decisions people can trust and act on.',
+  photo: '/sangram-more.jpg',
+  focus: ['Data science', 'Machine learning', 'Generative AI'],
   email: 'sangrammoreus@gmail.com',
   linkedin: 'https://www.linkedin.com/in/sangrammore',
   github: 'https://github.com/Sangram-More',
@@ -21,14 +22,7 @@ export const profile = {
 export const now = [
   { label: 'Now', text: 'Technology Development Intern, Ecological Servants Project' },
   { label: 'Education', text: 'M.S. Data Science, CU Boulder (GPA 3.8)' },
-  { label: 'Open to', text: 'Data Scientist, ML Engineer and AI Engineer roles' },
-];
-
-export const stats = [
-  { value: '500K+', label: 'crime records made searchable in plain English with RAG' },
-  { value: '92%', label: 'accuracy (84% recall) for a predictive maintenance prototype' },
-  { value: '81%', label: 'numerical accuracy answering questions over SEC 10-K filings' },
-  { value: '9.1%', label: 'MAPE for a forecasting pipeline that retrains itself on drift' },
+  { label: 'Interested in', text: 'Any role that involves Data Science, Machine Learning or AI' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -41,8 +35,9 @@ export type CategoryId = 'ml' | 'ai';
 export const categories: { id: CategoryId; name: string; blurb: string }[] = [
   {
     id: 'ml',
-    name: 'Machine Learning & MLOps',
-    blurb: 'Classical ML and data science, taken all the way to monitored, retrainable systems.',
+    name: 'Machine Learning',
+    blurb:
+      'Classical ML: framing the problem, feature engineering, model comparison, honest validation and explaining the results. Several are also packaged with MLOps tooling.',
   },
   {
     id: 'ai',
@@ -67,83 +62,109 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'demand-forecasting',
-    title: 'Self-Healing Demand Forecasting',
-    category: 'ml',
-    featured: true,
-    video: '/videos/demand-forecasting-demo.mp4',
-    summary:
-      '7-day retail demand forecasts that monitor their own accuracy and drift, retrain automatically, and promote a new model only when it wins.',
-    caseStudy: {
-      problem:
-        'Forecasts quietly go stale when demand shifts. A planner needs to know when that happens and get a better model without babysitting it.',
-      built:
-        'A rolling-origin backtest comparing LightGBM, XGBoost, Prophet and an LSTM through the same code the API serves; split-conformal 90% intervals; PSI drift and live-accuracy monitors that raise a retrain flag; champion/challenger promotion with shadow deployment in MLflow; FastAPI, Prometheus and Grafana in Docker Compose.',
-      result:
-        'LightGBM won at 9.1% MAPE. In the demo shock scenario, the accuracy alarm fired a week after the shock, and after retraining and promotion live MAPE recovered from about 16% to 12% within three weeks.',
-    },
-    metrics: [
-      { value: '9.1%', label: 'MAPE (LightGBM champion)' },
-      { value: '4', label: 'model families backtested' },
-      { value: '48', label: 'unit + integration tests' },
-    ],
-    tech: ['LightGBM', 'Optuna', 'MLflow', 'FastAPI', 'Evidently / PSI', 'Prometheus', 'Grafana', 'Docker', 'GitHub Actions'],
-    links: [
-      { label: 'Code', url: 'https://github.com/Sangram-More/demand-forecast-mlops' },
-      { label: 'Live demo', url: 'https://demand-forecast-demo.onrender.com/ui/' },
-    ],
-    note: 'Runs on simulated retail data so the drift-and-recovery loop is reproducible.',
-  },
-  {
-    slug: 'churn',
-    title: 'KKBox Churn Prediction MLOps Platform',
-    category: 'ml',
-    featured: true,
-    video: '/videos/churn-mlops-demo.mp4',
-    summary:
-      'Churn prediction for 970K music-streaming subscribers, with versioned data, a model registry, an API, drift monitoring and drift-triggered retraining, all running locally.',
-    caseStudy: {
-      problem:
-        'A subscription business needs to know who is about to leave early enough to act, from a model it can keep healthy in production.',
-      built:
-        'Leak-free features in DuckDB, a 5-stage DVC pipeline, LightGBM with SHAP explanations, MLflow champion/challenger promotion, a FastAPI service, and Evidently + Prometheus + Grafana monitoring that triggers retraining.',
-      result:
-        'Found and fixed label leakage that had inflated ROC-AUC to 0.99. The honest model reaches ROC-AUC 0.80 and PR-AUC 0.42 on 97K held-out users, about 4.6 times the 9% churn base rate.',
-    },
-    metrics: [
-      { value: '0.80', label: 'ROC-AUC on 97K test users' },
-      { value: '0.42', label: 'PR-AUC vs 0.09 base rate' },
-      { value: '970K', label: 'subscribers modeled' },
-    ],
-    tech: ['LightGBM', 'SHAP', 'DuckDB', 'DVC', 'MLflow', 'FastAPI', 'Evidently', 'Prometheus', 'Grafana', 'Docker'],
-    links: [{ label: 'Code', url: 'https://github.com/Sangram-More/KKBox-WSDM-churn-prediction' }],
-  },
-  {
     slug: 'credit-risk',
     title: 'Credit Risk (Probability of Default) Model',
     category: 'ml',
     featured: true,
     video: '/videos/credit-risk-model.mp4',
     summary:
-      'Estimates the probability that a LendingClub applicant will default, with calibration, risk grades, reason codes, drift monitoring and human-approved retraining.',
+      'Predicts the probability that a LendingClub applicant will default, comparing a classic WoE scorecard with a gradient-boosted model, and explains every score.',
     caseStudy: {
       problem:
-        'Lenders need default probabilities they can explain to applicants and regulators, not just a score that looks good on leaky data.',
+        'Lenders need default probabilities that are accurate, well calibrated and explainable, not a score that only looks good because it learned from leaky columns.',
       built:
-        'A WoE scorecard and a LightGBM model trained by time, with no rate, grade or post-issue columns; calibrated PDs, grades and points; reason codes per applicant; monthly drift reports over 36 months; an MLflow registry with a challenger that a human must approve; and a Streamlit demo.',
+        'A Weight-of-Evidence logistic scorecard and a LightGBM model tuned with Optuna, trained on older loans and tested on later ones, with interest rate, grade and post-issue columns deliberately left out. Probabilities are calibrated and mapped to risk grades, points and per-applicant reason codes. Drift reports and a challenger model that a person must approve keep it maintainable.',
       result:
-        'LightGBM beats the scorecard on 2015 loans never used in training (AUC 0.686, Gini 0.372, KS 0.272), and its mean PD of 14.0% tracks the actual 14.9% default rate.',
+        'On 2015 loans never used in training, LightGBM beats the scorecard (AUC 0.686 vs 0.670, KS 0.272 vs 0.247), and its average predicted default rate of 14.0% tracks the actual 14.9%.',
     },
     metrics: [
       { value: '0.686', label: 'AUC on unseen 2015 loans' },
       { value: '0.372', label: 'Gini (vs 0.340 scorecard)' },
-      { value: '36', label: 'months of drift monitoring' },
+      { value: '14.0%', label: 'predicted vs 14.9% actual default' },
     ],
-    tech: ['LightGBM', 'WoE scorecard', 'Optuna', 'MLflow', 'Streamlit', 'pytest', 'GitHub Actions'],
+    tech: ['LightGBM', 'Logistic regression', 'WoE binning', 'Optuna', 'Calibration', 'Streamlit', 'MLflow'],
     links: [
       { label: 'Code', url: 'https://github.com/Sangram-More/credit-risk-model' },
       { label: 'Live demo', url: 'https://credit-risk-sangram.streamlit.app/' },
     ],
+  },
+  {
+    slug: 'churn',
+    title: 'KKBox Customer Churn Prediction',
+    category: 'ml',
+    featured: true,
+    video: '/videos/churn-mlops-demo.mp4',
+    summary:
+      'Predicts which of 970K music-streaming subscribers will cancel, and uses SHAP to explain what drives churn.',
+    caseStudy: {
+      problem:
+        'A subscription business wants to reach customers before they leave. Only 9% of users churn, so the model has to find a small, costly group.',
+      built:
+        'Point-in-time features built in DuckDB from membership, transaction and listening logs; LightGBM compared with a logistic regression baseline; class imbalance handled with weighting and judged on PR-AUC; SHAP to explain drivers. The model is also served through FastAPI with MLflow, DVC and drift monitoring.',
+      result:
+        'I found and fixed label leakage that had inflated ROC-AUC to 0.99. The honest model reaches ROC-AUC 0.80 and PR-AUC 0.42 on 97K held-out users, about 4.6 times the 9% base rate.',
+    },
+    metrics: [
+      { value: '0.80', label: 'ROC-AUC on 97K test users' },
+      { value: '0.42', label: 'PR-AUC vs 0.09 base rate' },
+      { value: '970K', label: 'subscribers modeled' },
+    ],
+    tech: ['LightGBM', 'Logistic regression', 'SHAP', 'DuckDB', 'pandas', 'MLflow', 'FastAPI'],
+    links: [{ label: 'Code', url: 'https://github.com/Sangram-More/KKBox-WSDM-churn-prediction' }],
+  },
+  {
+    slug: 'fed-rate',
+    title: 'Federal Reserve Rate Prediction',
+    category: 'ml',
+    featured: true,
+    summary:
+      'Predicts the Fed funds rate and the direction of its next change from 70 years of FRED economic data, comparing 15+ supervised and unsupervised models.',
+    caseStudy: {
+      problem:
+        'Rate decisions move mortgages, credit and markets. Can economic indicators predict the level of the rate and which way it moves next?',
+      built:
+        '67 features engineered from 8 economic series (lags, rolling stats, interactions); 8 regression and 7 classification models validated with time-series splits across 847 months and 9 economic regimes; PCA, clustering and association rules to check that the patterns make economic sense.',
+      result:
+        'XGBoost predicts the rate level with R² 0.98 and 0.44 pp RMSE; direction reaches 63.5% (+91% over random). PCA kept 95.7% of variance in 4 components, and association rules rediscovered the Taylor Rule.',
+    },
+    metrics: [
+      { value: '0.98', label: 'R² for the rate level (XGBoost)' },
+      { value: '63.5%', label: 'on rate direction (+91% vs random)' },
+      { value: '67', label: 'engineered features' },
+    ],
+    tech: ['XGBoost', 'scikit-learn', 'Gradient boosting', 'PCA', 'KMeans / DBSCAN', 'Apriori', 'Streamlit'],
+    links: [
+      { label: 'Website', url: 'https://sangram-more.github.io/ML-Project/' },
+      { label: 'Code', url: 'https://github.com/Sangram-More/ML-Project' },
+    ],
+  },
+  {
+    slug: 'demand-forecasting',
+    title: 'Retail Demand Forecasting',
+    category: 'ml',
+    featured: true,
+    video: '/videos/demand-forecasting-demo.mp4',
+    summary:
+      '7-day demand forecasts for 60 store-product series, comparing gradient boosting, Prophet and an LSTM, with calibrated prediction intervals.',
+    caseStudy: {
+      problem:
+        'Planners need accurate short-term forecasts with honest uncertainty, and a model that keeps working when demand shifts.',
+      built:
+        'Level-relative lag, rolling and calendar features with a direct 7-day horizon to avoid leakage; LightGBM (tuned with Optuna), XGBoost, Prophet and an LSTM compared on an 8-origin rolling backtest; split-conformal 90% intervals. The champion is also deployed with drift monitoring and automatic retraining.',
+      result:
+        'LightGBM won at 9.1% MAPE, ahead of XGBoost (9.3%), Prophet (14.4%) and the LSTM (23.8%). Making the target scale-free cut backtest MAPE from 13.6% to 10.1% during development.',
+    },
+    metrics: [
+      { value: '9.1%', label: 'MAPE (LightGBM)' },
+      { value: '4', label: 'model families compared' },
+      { value: '90%', label: 'conformal prediction intervals' },
+    ],
+    tech: ['LightGBM', 'XGBoost', 'Prophet', 'PyTorch LSTM', 'Optuna', 'Conformal prediction', 'MLflow'],
+    links: [
+      { label: 'Code', url: 'https://github.com/Sangram-More/demand-forecast-mlops' },
+      { label: 'Live demo', url: 'https://demand-forecast-demo.onrender.com/ui/' },
+    ],
+    note: 'Uses simulated retail data so results are reproducible.',
   },
   {
     slug: 'finrag',
@@ -168,23 +189,6 @@ export const projects: Project[] = [
     tech: ['LangGraph', 'LangChain', 'Pinecone', 'BGE embeddings', 'OpenAI', 'Groq', 'pdfplumber'],
     links: [
       { label: 'Code', url: 'https://github.com/Sangram-More/Independent-Study---Financial-RAG-System-Evaluation' },
-    ],
-  },
-  {
-    slug: 'fed-rate',
-    title: 'Federal Reserve Rate Prediction',
-    category: 'ml',
-    summary:
-      'Forecasts the Fed funds rate and the direction of the next change from 70 years of FRED data, with time-series validation across 9 economic regimes.',
-    metrics: [
-      { value: '0.98', label: 'R² for the rate level (XGBoost)' },
-      { value: '63.5%', label: 'on rate direction (+91% vs random)' },
-      { value: '67', label: 'engineered features' },
-    ],
-    tech: ['XGBoost', 'scikit-learn', 'PCA', 'KMeans / DBSCAN', 'Apriori', 'Streamlit'],
-    links: [
-      { label: 'Website', url: 'https://sangram-more.github.io/ML-Project/' },
-      { label: 'Code', url: 'https://github.com/Sangram-More/ML-Project' },
     ],
   },
   {
@@ -217,30 +221,6 @@ export const projects: Project[] = [
     links: [
       { label: 'Code', url: 'https://github.com/Sangram-More/NLC2CMD-Natural-Language-to-Bash-Command-Generation' },
     ],
-  },
-  {
-    slug: 'clickstream',
-    title: 'Wikipedia Clickstream Network Analysis',
-    category: 'ml',
-    summary:
-      'Models Wikipedia clickstream data as a graph to find the most important pages, topic communities and unusual browsing paths.',
-    metrics: [],
-    tech: ['Network analysis', 'Community detection', 'k-core decomposition', 'Python'],
-    links: [
-      { label: 'Code', url: 'https://github.com/Sangram-More/clickstreamwiki.github.io' },
-      { label: 'Website', url: 'https://sites.google.com/colorado.edu/clickstream/models-implemented' },
-    ],
-    note: 'Data Mining course project, CU Boulder.',
-  },
-  {
-    slug: 'leukemia',
-    title: 'Leukemia Type Detection with Ensemble CNNs',
-    category: 'ai',
-    summary:
-      'Combines several pretrained CNNs in an ensemble to classify types of leukemia from cell images more reliably than a single model.',
-    metrics: [],
-    tech: ['Deep learning', 'Transfer learning', 'Ensemble learning', 'CNNs'],
-    links: [{ label: 'Code', url: 'https://github.com/Sangram-More/DataScienceProjects' }],
   },
 ];
 
@@ -346,7 +326,21 @@ export const certifications: { name: string; issuer: string; date: string; url?:
 export const skills = [
   {
     group: 'ML & Deep Learning',
-    items: ['Python', 'SQL', 'scikit-learn', 'XGBoost', 'LightGBM', 'PyTorch', 'TensorFlow', 'Prophet', 'pandas', 'Power BI'],
+    items: [
+      'Python',
+      'SQL',
+      'scikit-learn',
+      'XGBoost',
+      'LightGBM',
+      'PyTorch',
+      'TensorFlow',
+      'Prophet',
+      'pandas',
+      'Feature engineering',
+      'Model evaluation',
+      'Statistics',
+      'Power BI',
+    ],
   },
   {
     group: 'GenAI & LLMs',

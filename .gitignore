@@ -160,3 +160,6 @@ vite.config.ts.timestamp-*
 .astro/
 .tmp/
 dist/
+
+# Original full-size photo (the site uses public/sangram-more.jpg)
+SangramMore.jpeg
